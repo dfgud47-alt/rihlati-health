@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7e8ee">
+  <meta name="description" content="رحلتي الصحية — مساحة هادئة لمتابعة العادات اليومية">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>رحلتي الصحية</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="topline"><span class="flower">✿</span><span>خطوات صغيرة، وعادات تدوم</span><span class="flower">✿</span></div>
+    <h1>رحلتي الصحية</h1>
+    <p id="todayLabel" class="date-label"></p>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span>إنجاز عادات اليوم</span><strong id="progressText">٠٪</strong></div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="أقسام التطبيق">
+    <button class="tab active" data-tab="daily">🌷 يومي</button>
+    <button class="tab" data-tab="care">💧 عنايتي</button>
+    <button class="tab" data-tab="notes">📖 مذكراتي</button>
+    <button class="tab" data-tab="calendar">🗓️ التقويم</button>
+  </nav>
+
+  <main>
+    <section id="daily" class="panel active">
+      <div class="section-head">
+        <div><p class="eyebrow">بداية لطيفة</p><h2>قائمتي اليومية</h2></div>
+        <span class="decor">❀</span>
+      </div>
+      <div class="date-switch">
+        <button id="prevDay" class="round-btn" aria-label="اليوم السابق">›</button>
+        <strong id="selectedDateLabel"></strong>
+        <button id="nextDay" class="round-btn" aria-label="اليوم التالي">‹</button>
+        <button id="todayBtn" class="today-btn">اليوم</button>
+      </div>
+      <div class="habit-card">
+        <div class="habit-title"><span>🌿</span><div><h3>عاداتي الصحية</h3><small>اختاري ما أنجزتِه دون ضغط أو مثالية</small></div></div>
+        <div id="habitList" class="habit-list"></div>
+        <div class="add-habit"><input id="newHabit" maxlength="55" placeholder="أضيفي عادة صغيرة..." aria-label="عادة جديدة"><button id="addHabit">إضافة</button></div>
+      </div>
+      <div class="quote">«القليل المستمر خير من الكثير المنقطع» <span>♡</span></div>
+    </section>
+
+    <section id="care" class="panel">
+      <div class="section-head"><div><p class="eyebrow">اهتمي بنفسك برفق</p><h2>الماء والحركة والنوم</h2></div><span class="decor">✿</span></div>
+      <div class="care-grid">
+        <article class="care-card water">
+          <div class="care-icon">💧</div><h3>الماء</h3><p>سجّلي أكواب الماء التي شربتِها</p>
+          <div class="counter"><button data-counter="water" data-delta="-1">−</button><strong id="waterCount">٠</strong><button data-counter="water" data-delta="1">+</button></div>
+          <small>كوب · هدفك اختياري</small>
+          <label class="goal">هدفي اليومي <input id="waterGoal" type="number" min="1" max="30" value="8"> أكواب</label>
+          <div class="mini-track"><div id="waterBar"></div></div>
+        </article>
+        <article class="care-card movement">
+          <div class="care-icon">🌼</div><h3>الحركة</h3><p>أي حركة مناسبة لقدرتك تُحتسب</p>
+          <div class="counter"><button data-counter="movement" data-delta="-5">−</button><strong id="movementCount">٠</strong><button data-counter="movement" data-delta="5">+</button></div>
+          <small>دقيقة نشاط</small>
+          <label class="goal">ملاحظتي <input id="movementNote" type="text" maxlength="45" placeholder="مشي، تمدد..."></label>
+        </article>
+        <article class="care-card sleep">
+          <div class="care-icon">🌙</div><h3>النوم</h3><p>سجّلي ساعات نومك التقريبية</p>
+          <div class="sleep-input"><input id="sleepHours" type="number" min="0" max="24" step="0.5" placeholder="—"><span>ساعة</span></div>
+          <small>الراحة جزء من العناية بنفسك</small>
+        </article>
+      </div>
+    </section>
+
+    <section id="notes" class="panel">
+      <div class="section-head"><div><p class="eyebrow">مساحة لكِ</p><h2>مذكراتي ومراجعة اليوم</h2></div><span class="decor">♡</span></div>
+      <div class="note-card">
+        <label for="goodThing">🌸 شيء جميل فعلتُه اليوم</label>
+        <textarea id="goodThing" rows="3" placeholder="حتى لو كان شيئاً صغيراً..."></textarea>
+        <label for="reflection">🌱 ماذا تعلمت؟ أو ما الذي أريد تحسينه غداً؟</label>
+        <textarea id="reflection" rows="4" placeholder="اكتبي برفق، دون لوم أو قسوة..."></textarea>
+        <label for="mood">🌷 كيف كان شعوري اليوم؟</label>
+        <select id="mood"><option value="">اختاري ما يناسبك</option><option>هادئة</option><option>ممتنة</option><option>متحمسة</option><option>متعبة وأحتاج للراحة</option><option>يوم متقلب</option></select>
+        <p class="save-hint" id="saveHint">تُحفظ ملاحظاتك تلقائياً على هذا الجهاز.</p>
+      </div>
+    </section>
+
+    <section id="calendar" class="panel">
+      <div class="section-head"><div><p class="eyebrow">كل خطوة لها قيمة</p><h2>تقويمي الشهري</h2></div><span class="decor">✿</span></div>
+      <div class="calendar-card">
+        <div class="month-nav"><button id="prevMonth" class="round-btn">›</button><h3 id="monthTitle"></h3><button id="nextMonth" class="round-btn">‹</button></div>
+        <div class="weekdays"><span>أحد</span><span>اثن</span><span>ثلا</span><span>أرب</span><span>خمي</span><span>جمع</span><span>سبت</span></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="legend"><span><i class="dot done"></i> أنجزتِ بعض العادات</span><span><i class="dot full"></i> أنجزتِ معظمها</span></div>
+      </div>
+      <div class="weekly-card"><h3>🌿 ملخص هذا الأسبوع</h3><div class="week-stats"><div><strong id="weekDays">٠</strong><small>أيام بها إنجاز</small></div><div><strong id="weekChecks">٠</strong><small>عادة منجزة</small></div><div><strong id="weekRate">٠٪</strong><small>متوسط الإنجاز</small></div></div></div>
+      <p class="privacy">🔒 بياناتك محفوظة محلياً في متصفح هذا الجهاز، ولا تُرسل إلى خادم.</p>
+    </section>
+  </main>
+  <footer>صُنعت بمحبة لرحلتكِ 🌸<br><small>لا يلزم أن يكون كل يوم مثالياً؛ يكفي أن تعودي بلطف.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
