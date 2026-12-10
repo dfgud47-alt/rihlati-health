@@ -25,6 +25,7 @@
   <nav class="tabs" aria-label="أقسام التطبيق">
     <button class="tab active" data-tab="daily">🌷 يومي</button>
     <button class="tab" data-tab="care">💧 عنايتي</button>
+    <button class="tab" data-tab="stats">📊 إحصائياتي</button>
     <button class="tab" data-tab="notes">📖 مذكراتي</button>
     <button class="tab" data-tab="calendar">🗓️ التقويم</button>
   </nav>
@@ -41,10 +42,11 @@
         <button id="nextDay" class="round-btn" aria-label="اليوم التالي">‹</button>
         <button id="todayBtn" class="today-btn">اليوم</button>
       </div>
-      <div class="habit-card">
-        <div class="habit-title"><span>🌿</span><div><h3>عاداتي الصحية</h3><small>اختاري ما أنجزتِه دون ضغط أو مثالية</small></div></div>
-        <div id="habitList" class="habit-list"></div>
-        <div class="add-habit"><input id="newHabit" maxlength="55" placeholder="أضيفي عادة صغيرة..." aria-label="عادة جديدة"><button id="addHabit">إضافة</button></div>
+      <div id="taskGroups" class="task-groups"></div>
+      <div class="note-card violation-card">
+        <label for="violations">📝 ملاحظات عن اختيارات لم تساعدني اليوم</label>
+        <textarea id="violations" rows="3" placeholder="اكتبي ما حدث بهدوء، دون لوم أو قسوة..."></textarea>
+        <small>هذه مساحة للتعلّم، وليست للحكم على نفسك.</small>
       </div>
       <section class="garden-card" aria-live="polite">
         <div class="garden-heading"><div><p class="eyebrow">تنمو مع خطواتك</p><h3>بستان إنجازات اليوم</h3></div><span class="garden-flower">🌷</span></div>
@@ -56,27 +58,20 @@
     </section>
 
     <section id="care" class="panel">
-      <div class="section-head"><div><p class="eyebrow">اهتمي بنفسك برفق</p><h2>الماء والحركة والنوم</h2></div><span class="decor">✿</span></div>
+      <div class="section-head"><div><p class="eyebrow">اهتمي بنفسك برفق</p><h2>العناية والرياضة</h2></div><span class="decor">✿</span></div>
       <div class="care-grid">
-        <article class="care-card water">
-          <div class="care-icon">💧</div><h3>الماء</h3><p>سجّلي أكواب الماء التي شربتِها</p>
-          <div class="counter"><button data-counter="water" data-delta="-1">−</button><strong id="waterCount">٠</strong><button data-counter="water" data-delta="1">+</button></div>
-          <small>كوب · هدفك اختياري</small>
-          <label class="goal">هدفي اليومي <input id="waterGoal" type="number" min="1" max="30" value="8"> أكواب</label>
-          <div class="mini-track"><div id="waterBar"></div></div>
-        </article>
-        <article class="care-card movement">
-          <div class="care-icon">🌼</div><h3>الحركة</h3><p>أي حركة مناسبة لقدرتك تُحتسب</p>
-          <div class="counter"><button data-counter="movement" data-delta="-5">−</button><strong id="movementCount">٠</strong><button data-counter="movement" data-delta="5">+</button></div>
-          <small>دقيقة نشاط</small>
-          <label class="goal">ملاحظتي <input id="movementNote" type="text" maxlength="45" placeholder="مشي، تمدد..."></label>
-        </article>
-        <article class="care-card sleep">
-          <div class="care-icon">🌙</div><h3>النوم</h3><p>سجّلي ساعات نومك التقريبية</p>
-          <div class="sleep-input"><input id="sleepHours" type="number" min="0" max="24" step="0.5" placeholder="—"><span>ساعة</span></div>
-          <small>الراحة جزء من العناية بنفسك</small>
-        </article>
+        <article class="care-card water"><div class="care-icon">💧</div><h3>الماء</h3><p>سجّلي أكواب الماء على مدار اليوم</p><div class="counter"><button data-counter="water" data-delta="-1">−</button><strong id="waterCount">٠</strong><button data-counter="water" data-delta="1">+</button></div><small>الهدف اليومي 10 أكواب، ويمكن تعديله حسب حاجتك.</small><div class="mini-track"><div id="waterBar"></div></div></article>
+        <article class="care-card sleep"><div class="care-icon">🌙</div><h3>النوم</h3><p>سجّلي وقت النوم وعدد الساعات</p><label class="sleep-check"><input id="sleepBefore" type="checkbox"> نمت قبل الساعة 12</label><div class="sleep-input"><input id="sleepHours" type="number" min="0" max="24" step="0.5" placeholder="—"><span>ساعة</span></div><small id="sleepStatus">الهدف 7 ساعات أو أكثر</small></article>
+        <article class="care-card movement"><div class="care-icon">🌿</div><h3>الرياضة والحركة</h3><p>سجّلي مدة كل نشاط بالدقائق</p><label class="minutes-field">🚶 المشي <input id="walkMinutes" type="number" min="0" max="600" placeholder="0"></label><label class="minutes-field">🌼 تمرين عادي <input id="exerciseMinutes" type="number" min="0" max="600" placeholder="0"></label><label class="minutes-field">🧘 إطالة قبل النوم <input id="stretchMinutes" type="number" min="0" max="600" placeholder="0"></label></article>
       </div>
+      <div class="quote">«وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا» — النبأ: 9 <span>♡</span></div>
+    </section>
+
+    <section id="stats" class="panel">
+      <div class="section-head"><div><p class="eyebrow">خطواتك محفوظة</p><h2>إحصائياتي</h2></div><span class="decor">♡</span></div>
+      <article class="stats-card"><h3>⚖️ سجل الوزن</h3><p>أضيفي القياس مع تاريخه لمشاهدة تطوره عبر الزمن.</p><div class="weight-form"><label>التاريخ<input id="weightDate" type="date"></label><label>الوزن بالكيلوغرام<input id="weightValue" type="number" min="1" max="500" step="0.1" placeholder="مثلاً 70.5"></label><button id="addWeight">حفظ القياس</button></div><div id="weightChart" class="chart-area"></div><div id="weightList" class="weight-list"></div></article>
+      <article class="stats-card"><h3>🌿 سجل النشاط</h3><p>مجموع دقائق المشي والتمرين والإطالة في آخر الأيام المسجلة.</p><div id="activityChart" class="activity-chart"></div></article>
+      <p class="privacy">🔒 تبقى بياناتك محفوظة محلياً في متصفح هذا الجهاز.</p>
     </section>
 
     <section id="notes" class="panel">
